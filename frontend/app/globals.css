@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f2fb;
+  --foreground: #2d2250;
+  --muted: #6b7280;
+  --sidebar: #ffffff;
+  --panel: #ffffff;
+  --line: #e8e4f4;
+  --navy: #5b4cdb;
+  --navy-soft: #4a3cc4;
+  --accent: #6c5ce7;
+  --accent-hover: #5a4bd4;
+  --success: #22c55e;
+  --surface: #f7f5fc;
+  --accent-soft: #ebe7ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display), "Segoe UI", sans-serif;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 24px rgba(27, 37, 89, 0.04);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.85rem;
+  background: var(--accent);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.7rem 1.05rem;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  background: var(--surface);
+}
+
+.btn-outline {
+  background: white;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent-soft);
+}
+
+.btn-navy {
+  background: var(--navy);
+}
+
+.btn-navy:hover {
+  background: var(--navy-soft);
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--foreground);
+  padding: 0.75rem 0.95rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: #c7d2fe;
+  box-shadow: 0 0 0 4px rgba(27, 37, 89, 0.06);
+}
+
+.table-wrap {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.table-wrap thead {
+  background: #f8fafc;
+  color: var(--muted);
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-wrap tbody tr:hover {
+  background: #fafbff;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(27, 37, 89, 0.04);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #eef2ff;
+  color: var(--navy);
+}
+
+.badge-success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.badge-warn {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  aside,
+  header,
+  .btn,
+  .panel:has(.btn),
+  nav,
+  button {
+    display: none !important;
+  }
+
+  .invoice-print-area {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .invoice-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+}
